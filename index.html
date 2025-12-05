@@ -97,7 +97,8 @@
         <div class="container hero-content">
             <p class="greeting-text"
                 style="font-size: 1.2rem; letter-spacing: 3px; color: var(--warm-glow); margin-bottom: 1rem; opacity: 0; animation: fade 2s forwards 0.5s;">
-                <span id="dynamic-greeting">Welcome</span></p>
+                <span id="dynamic-greeting">Welcome</span>
+            </p>
             <h1>shhh...<br>you're already here</h1>
             <p>let everything soften<br>your session began the moment you arrived</p>
             <div class="hero-btn-group">
@@ -259,47 +260,89 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about section-padding">
-        <div class="container">
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
-                        alt="Spa Interior">
-                </div>
+    <section id="about" class="about section-padding reveal"
+        style="position: relative; overflow: hidden; background-color: var(--bg-dark);">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline
+            style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: 0; transform: translate(-50%, -50%); object-fit: cover; opacity: 0.25;">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-steam-rising-from-a-hot-towel-49720-large.mp4"
+                type="video/mp4">
+        </video>
+        <div class="video-overlay"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 5, 2, 0.6); z-index: 1;">
+        </div>
+
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="about-content"
+                style="display: grid; grid-template-columns: 1fr; gap: 2rem; text-align: center; max-width: 800px; margin: 0 auto;">
                 <div class="about-text">
-                    <h2>Experience Serenity</h2>
-                    <p style="margin: 1.5rem 0;">At Serenity Touch, we believe that relaxation is not just a luxury, but
+                    <h2 style="color: var(--warm-glow); font-size: 2.5rem; margin-bottom: 1.5rem;">Experience Serenity
+                    </h2>
+                    <p style="margin: 1.5rem 0; color: var(--text-light); font-size: 1.1rem; line-height: 1.9;">At
+                        Serenity Touch, we believe that relaxation is not just a luxury, but
                         a necessity for a healthy life. Founded in 2023, our sanctuary was built with one goal in mind:
                         to provide a peaceful escape from the stresses of modern life.</p>
-                    <p style="margin-bottom: 2rem;">Our team of certified therapists brings years of experience and a
+                    <p style="margin-bottom: 2rem; color: var(--text-light); font-size: 1.1rem; line-height: 1.9;">Our
+                        team of certified therapists brings years of experience and a
                         passion for healing. We use only organic, premium oils and products to ensure the best care for
                         your skin and body.</p>
-                    <a href="#contact" class="btn btn-primary">Learn More</a>
+                    <a href="#book" class="btn btn-primary magnetic-btn">Learn More</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Meet the Therapist -->
-    <section class="meet-therapist section-padding" style="background-color: white;">
-        <div class="container">
-            <div class="about-content">
+    <section class="meet-therapist section-padding reveal"
+        style="background-color: var(--bg-dark); position: relative; overflow: hidden;">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="about-video-bg"
+            style="position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; z-index: 0; transform: translate(-50%, -50%); object-fit: cover; opacity: 0.3;">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-giving-a-relaxing-massage-49867-large.mp4"
+                type="video/mp4">
+        </video>
+        <div class="video-overlay"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 5, 2, 0.7); z-index: 1;">
+        </div>
+
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2 class="section-title" style="color: var(--warm-glow);">The Hands Behind the Healing</h2>
+            </div>
+            <div class="about-content"
+                style="display: grid; grid-template-columns: 300px 1fr; gap: 3rem; align-items: center;">
                 <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
-                        alt="Therapist">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+                        alt="Therapist"
+                        style="border-radius: 15px; box-shadow: 0 0 40px rgba(255, 157, 108, 0.3); width: 100%; height: auto;">
                 </div>
                 <div class="about-text">
-                    <h2 class="section-title">Meet Your Therapist</h2>
-                    <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Sarah Jenkins, LMT</h3>
-                    <p style="margin-bottom: 1.5rem;">"I became a massage therapist because I believe in the body's
-                        innate ability to heal itself when given the right support. My goal is to help you find that
-                        balance."</p>
-                    <ul style="margin-bottom: 2rem; list-style: disc; padding-left: 1.5rem;">
-                        <li>Certified in Swedish & Deep Tissue</li>
-                        <li>Specialist in Prenatal Massage</li>
-                        <li>10+ Years of Experience</li>
+                    <h3 class="therapist-name"
+                        style="font-family: var(--font-accent); font-size: 2.5rem; color: var(--warm-glow); margin-bottom: 0.5rem;">
+                        Sarah Jenkins</h3>
+                    <p style="color: var(--gold); font-size: 1.1rem; margin-bottom: 2rem; letter-spacing: 1px;">Licensed
+                        Massage Therapist</p>
+                    <blockquote
+                        style="font-size: 1.3rem; font-style: italic; color: var(--text-light); margin-bottom: 2rem; border-left: 3px solid var(--warm-glow); padding-left: 1.5rem; line-height: 1.8;">
+                        "I became a massage therapist because I believe in the body's innate ability to heal itself when
+                        given the right support. My goal is to help you find that balance."
+                    </blockquote>
+                    <ul style="margin-bottom: 2rem; list-style: none; padding-left: 0;">
+                        <li
+                            style="margin-bottom: 0.8rem; color: var(--text-light); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-spa" style="color: var(--warm-glow);"></i> Certified in Swedish & Deep
+                            Tissue
+                        </li>
+                        <li
+                            style="margin-bottom: 0.8rem; color: var(--text-light); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-spa" style="color: var(--warm-glow);"></i> Specialist in Prenatal Massage
+                        </li>
+                        <li
+                            style="margin-bottom: 0.8rem; color: var(--text-light); display: flex; align-items: center; gap: 0.8rem;">
+                            <i class="fas fa-spa" style="color: var(--warm-glow);"></i> 10+ Years of Experience
+                        </li>
                     </ul>
-                    <a href="#book" class="btn btn-primary">Book with Sarah</a>
+                    <a href="#book" class="btn btn-primary magnetic-btn">Book with Sarah</a>
                 </div>
             </div>
         </div>
@@ -377,36 +420,6 @@
         </div>
     </section>
 
-    <!-- Location Section -->
-    <section class="location section-padding" style="background-color: var(--bg-dark); color: white;">
-        <div class="container">
-            <div class="about-content">
-                <div class="location-info">
-                    <h2 class="section-title" style="color: white; border-color: var(--accent-color);">Visit Us</h2>
-                    <p><i class="fas fa-map-marker-alt" style="width: 20px; color: var(--secondary-color);"></i> 123
-                        Wellness Way, Serenity City, SC 12345</p>
-                    <p><i class="fas fa-phone" style="width: 20px; color: var(--secondary-color);"></i> (555) 123-4567
-                    </p>
-                    <p><i class="fas fa-envelope" style="width: 20px; color: var(--secondary-color);"></i>
-                        hello@serenitytouch.com</p>
-                    <div style="margin-top: 2rem;">
-                        <h4 style="color: var(--accent-color);">Hours</h4>
-                        <p>Mon - Fri: 9am - 8pm</p>
-                        <p>Sat - Sun: 10am - 6pm</p>
-                    </div>
-                    <div style="margin-top: 2rem;">
-                        <h4 style="color: var(--accent-color);">Parking</h4>
-                        <p>Free parking is available in the lot behind the building.</p>
-                    </div>
-                </div>
-                <div class="map-placeholder"
-                    style="background: rgba(255,255,255,0.1); height: 300px; border-radius: 15px; display: flex; align-items: center; justify-content: center;">
-                    <p>Google Maps Embed Placeholder</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Contact/Booking Section -->
     <section id="book" class="contact section-padding" style="min-height: 100vh; display: flex; align-items: center;">
         <div class="container">
@@ -468,6 +481,36 @@
                             BOOKING</button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location section-padding" style="background-color: var(--bg-dark); color: white;">
+        <div class="container">
+            <div class="about-content">
+                <div class="location-info">
+                    <h2 class="section-title" style="color: white; border-color: var(--accent-color);">Visit Us</h2>
+                    <p><i class="fas fa-map-marker-alt" style="width: 20px; color: var(--secondary-color);"></i> 123
+                        Wellness Way, Serenity City, SC 12345</p>
+                    <p><i class="fas fa-phone" style="width: 20px; color: var(--secondary-color);"></i> (555) 123-4567
+                    </p>
+                    <p><i class="fas fa-envelope" style="width: 20px; color: var(--secondary-color);"></i>
+                        hello@serenitytouch.com</p>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--accent-color);">Hours</h4>
+                        <p>Mon - Fri: 9am - 8pm</p>
+                        <p>Sat - Sun: 10am - 6pm</p>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--accent-color);">Parking</h4>
+                        <p>Free parking is available in the lot behind the building.</p>
+                    </div>
+                </div>
+                <div class="map-placeholder"
+                    style="background: rgba(255,255,255,0.1); height: 300px; border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                    <p>Google Maps Embed Placeholder</p>
+                </div>
             </div>
         </div>
     </section>

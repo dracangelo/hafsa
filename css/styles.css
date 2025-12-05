@@ -674,6 +674,17 @@ footer {
     .tour-carousel {
         height: 300px;
     }
+
+    .about-content {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .about-img img {
+        max-width: 250px;
+        margin: 0 auto;
+        display: block;
+    }
 }
 
 /* Floating Leaves Animation */
