@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Touch | Luxury Massage & Spa</title>
+    <meta name="description"
+        content="Experience the ultimate relaxation at Serenity Touch. Professional massage therapy, spa treatments, and wellness services.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <div class="logo-breathing">Serenity<span style="color: var(--secondary-color);">Touch</span></div>
+            <p>breathe in...</p>
+        </div>
+    </div>
+
+    <!-- Immersive Elements -->
+    <div class="cursor" id="cursor"></div>
+    <div class="heartbeat"></div>
+    <div class="particles" id="particles"></div>
+    <!-- Timer Removed -->
+
+    <!-- Floating Leaves Background -->
+    <div class="leaf"><i class="fas fa-leaf" style="font-size: 2rem; color: var(--primary-color);"></i></div>
+    <div class="leaf"><i class="fas fa-leaf" style="font-size: 1.5rem; color: var(--secondary-color);"></i></div>
+    <div class="leaf"><i class="fas fa-leaf" style="font-size: 2.5rem; color: var(--primary-color);"></i></div>
+    <div class="leaf"><i class="fas fa-leaf" style="font-size: 2rem; color: var(--accent-color);"></i></div>
+
+    <!-- Secret Menu Moved to Footer -->
+
+    <!-- Discount Popup -->
+    <div class="popup-overlay" id="discount-popup">
+        <div class="popup-content">
+            <span class="close-popup">&times;</span>
+            <h2 style="color: var(--warm-glow); margin-bottom: 1rem;">First Time Here?</h2>
+            <p style="margin-bottom: 2rem;">Get $15 off your first 90-minute session. Experience true relaxation.</p>
+            <form>
+                <input type="email" placeholder="Enter your email" class="form-control" style="margin-bottom: 1rem;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Claim My Discount</button>
+            </form>
+            <p style="font-size: 0.8rem; margin-top: 1rem; color: #888;">We respect your privacy. No spam.</p>
+        </div>
+    </div>
+
+    <!-- Mobile Floating Book Button -->
+    <a href="#book" class="mobile-book-btn">Book Now</a>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Serenity<span style="color: var(--secondary-color);">Touch</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#book" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Book Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="video-overlay"></div>
+        <video autoplay muted loop playsinline class="hero-video parallax-bg">
+            <source
+                src="https://assets.mixkit.co/videos/preview/mixkit-close-view-of-drops-of-oil-falling-49864-large.mp4"
+                type="video/mp4">
+            <!-- Fallback image if video fails -->
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                alt="Spa Atmosphere">
+        </video>
+        <div class="container hero-content">
+            <p class="greeting-text"
+                style="font-size: 1.2rem; letter-spacing: 3px; color: var(--warm-glow); margin-bottom: 1rem; opacity: 0; animation: fade 2s forwards 0.5s;">
+                <span id="dynamic-greeting">Welcome</span></p>
+            <h1>shhh...<br>you're already here</h1>
+            <p>let everything soften<br>your session began the moment you arrived</p>
+            <div class="hero-btn-group">
+                <a href="#book" class="btn btn-primary magnetic-btn">I'M READY TO MELT</a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges"
+                style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem; opacity: 0; animation: fadeInUp 1s forwards 1.4s;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.9);">
+                    <i class="fas fa-certificate"></i> Licensed
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.9);">
+                    <i class="fas fa-shield-alt"></i> Insured
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; color: rgba(255,255,255,0.9);">
+                    <i class="fas fa-star"></i> 5-Star Rated
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mood Picker Section -->
+    <section class="mood-picker-section section-padding reveal" style="background-color: var(--bg-dark); color: white;">
+        <div class="container text-center">
+            <h2 class="section-title" style="color: white; border-color: var(--accent-color);">Find Your Calm</h2>
+            <p style="margin-bottom: 2rem;">Tell us how you feel, and we'll recommend the perfect treatment.</p>
+
+            <div class="mood-options">
+                <button class="mood-btn magnetic-btn" data-mood="stressed">
+                    <i class="fas fa-brain"></i> Stressed
+                </button>
+                <button class="mood-btn magnetic-btn" data-mood="sore">
+                    <i class="fas fa-running"></i> Sore Muscles
+                </button>
+                <button class="mood-btn magnetic-btn" data-mood="tired">
+                    <i class="fas fa-bed"></i> Tired
+                </button>
+            </div>
+
+            <div id="mood-result" class="mood-result" style="display: none; margin-top: 2rem;">
+                <h3 id="result-title" style="color: var(--accent-color);"></h3>
+                <p id="result-desc"></p>
+                <a href="#book" class="btn btn-primary magnetic-btn" style="margin-top: 1rem;">Book This Service</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services section-padding reveal">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Our Services</h2>
+                <p>Tailored treatments designed for your relaxation</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Swedish Massage</h3>
+                    <p>A gentle, full-body massage that improves circulation and relieves muscle tension. Perfect for
+                        relaxation.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">$80 / 60 min</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-hot-tub"></i>
+                    </div>
+                    <h3>Deep Tissue</h3>
+                    <p>Targets the deeper layers of muscle and connective tissue. Ideal for chronic pain and muscle
+                        tightness.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">$95 / 60 min</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Aromatherapy</h3>
+                    <p>Combines the power of essential oils with massage techniques to enhance physical and emotional
+                        well-being.</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">$90 / 60 min</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section (Full Screen) -->
+    <section class="virtual-tour" style="position: relative; height: 100vh; width: 100vw; overflow: hidden;">
+        <div class="tour-carousel" style="height: 100%; width: 100%; max-width: none; border-radius: 0; margin: 0;">
+            <div class="tour-slide active">
+                <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+                    alt="Reception">
+                <div class="tour-caption" style="font-size: 2rem; bottom: 50px; left: 50px;">Step Inside: Serene
+                    Reception</div>
+            </div>
+            <div class="tour-slide">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+                    alt="Massage Room">
+                <div class="tour-caption" style="font-size: 2rem; bottom: 50px; left: 50px;">Private Treatment Rooms
+                </div>
+            </div>
+            <div class="tour-slide">
+                <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80"
+                    alt="Lounge">
+                <div class="tour-caption" style="font-size: 2rem; bottom: 50px; left: 50px;">Relaxation Lounge</div>
+            </div>
+            <button class="tour-prev" style="font-size: 3rem; padding: 2rem;"><i
+                    class="fas fa-chevron-left"></i></button>
+            <button class="tour-next" style="font-size: 3rem; padding: 2rem;"><i
+                    class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Our Promise & Testimonials -->
+    <section class="promise-section section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2 class="section-title">Our Promise to You</h2>
+            </div>
+            <div class="promise-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center;">
+                <div class="promise-item">
+                    <i class="fas fa-certificate"
+                        style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                    <h3>Certified Experts</h3>
+                    <p>All our therapists are licensed and undergo continuous training.</p>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-hand-sparkles"
+                        style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                    <h3>Hygiene First</h3>
+                    <p>We adhere to the strictest sanitation protocols for your safety.</p>
+                </div>
+                <div class="promise-item">
+                    <i class="fas fa-heart"
+                        style="font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                    <h3>Satisfaction Guaranteed</h3>
+                    <p>If you're not fully relaxed, let us know and we'll make it right.</p>
+                </div>
+            </div>
+
+            <div class="testimonials" style="margin-top: 4rem; text-align: center;">
+                <h3 style="color: var(--primary-color); margin-bottom: 2rem;">What Our Guests Say</h3>
+                <div class="testimonial-card"
+                    style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto;">
+                    <p style="font-style: italic; font-size: 1.1rem;">"From the moment I walked in, I felt the stress
+                        melt away. The ambiance is unmatched and the massage was the best I've ever had."</p>
+                    <p style="margin-top: 1rem; font-weight: 600; color: var(--primary-color);">- Sarah J.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                        alt="Spa Interior">
+                </div>
+                <div class="about-text">
+                    <h2>Experience Serenity</h2>
+                    <p style="margin: 1.5rem 0;">At Serenity Touch, we believe that relaxation is not just a luxury, but
+                        a necessity for a healthy life. Founded in 2023, our sanctuary was built with one goal in mind:
+                        to provide a peaceful escape from the stresses of modern life.</p>
+                    <p style="margin-bottom: 2rem;">Our team of certified therapists brings years of experience and a
+                        passion for healing. We use only organic, premium oils and products to ensure the best care for
+                        your skin and body.</p>
+                    <a href="#contact" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Therapist -->
+    <section class="meet-therapist section-padding" style="background-color: white;">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+                        alt="Therapist">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title">Meet Your Therapist</h2>
+                    <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Sarah Jenkins, LMT</h3>
+                    <p style="margin-bottom: 1.5rem;">"I became a massage therapist because I believe in the body's
+                        innate ability to heal itself when given the right support. My goal is to help you find that
+                        balance."</p>
+                    <ul style="margin-bottom: 2rem; list-style: disc; padding-left: 1.5rem;">
+                        <li>Certified in Swedish & Deep Tissue</li>
+                        <li>Specialist in Prenatal Massage</li>
+                        <li>10+ Years of Experience</li>
+                    </ul>
+                    <a href="#book" class="btn btn-primary">Book with Sarah</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages & Memberships -->
+    <section class="packages section-padding" style="background-color: var(--bg-light);">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Packages & Memberships</h2>
+                <p>Commit to your wellness and save.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" style="border: 2px solid var(--primary-color);">
+                    <h3>Wellness Membership</h3>
+                    <p style="font-size: 2rem; color: var(--primary-color); font-weight: 700; margin: 1rem 0;">$75<span
+                            style="font-size: 1rem; font-weight: 400;">/mo</span></p>
+                    <p>One 60-min massage per month.</p>
+                    <p>10% off additional services.</p>
+                    <p>Rollover unused credits.</p>
+                    <a href="#book" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">Join Now</a>
+                </div>
+                <div class="service-card">
+                    <h3>3-Session Pack</h3>
+                    <p style="font-size: 2rem; color: var(--primary-color); font-weight: 700; margin: 1rem 0;">$225</p>
+                    <p>Three 60-min massages.</p>
+                    <p>Save $15 total.</p>
+                    <p>Shareable with family.</p>
+                    <a href="#book" class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Purchase</a>
+                </div>
+                <div class="service-card">
+                    <h3>Gift Certificates</h3>
+                    <div style="font-size: 3rem; color: var(--secondary-color); margin: 1rem 0;"><i
+                            class="fas fa-gift"></i></div>
+                    <p>Give the gift of relaxation.</p>
+                    <p>Perfect for birthdays & holidays.</p>
+                    <a href="#book" class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;">Buy Gift Card</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq section-padding" style="background-color: white;">
+        <div class="container" style="max-width: 800px;">
+            <div class="text-center">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list" style="margin-top: 2rem;">
+                <div class="faq-item">
+                    <div class="faq-question">What should I expect during my first visit? <i
+                            class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>We'll start with a brief consultation to discuss your goals and any specific areas of
+                            concern. Then, you'll have privacy to undress to your comfort level and get on the table.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">What is your cancellation policy? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We require 24 hours notice for cancellations. Late cancellations may be subject to a 50% fee.
+                        </p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Do you offer prenatal massage? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Yes! Our therapists are certified in prenatal massage to safely support you during pregnancy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location section-padding" style="background-color: var(--bg-dark); color: white;">
+        <div class="container">
+            <div class="about-content">
+                <div class="location-info">
+                    <h2 class="section-title" style="color: white; border-color: var(--accent-color);">Visit Us</h2>
+                    <p><i class="fas fa-map-marker-alt" style="width: 20px; color: var(--secondary-color);"></i> 123
+                        Wellness Way, Serenity City, SC 12345</p>
+                    <p><i class="fas fa-phone" style="width: 20px; color: var(--secondary-color);"></i> (555) 123-4567
+                    </p>
+                    <p><i class="fas fa-envelope" style="width: 20px; color: var(--secondary-color);"></i>
+                        hello@serenitytouch.com</p>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--accent-color);">Hours</h4>
+                        <p>Mon - Fri: 9am - 8pm</p>
+                        <p>Sat - Sun: 10am - 6pm</p>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--accent-color);">Parking</h4>
+                        <p>Free parking is available in the lot behind the building.</p>
+                    </div>
+                </div>
+                <div class="map-placeholder"
+                    style="background: rgba(255,255,255,0.1); height: 300px; border-radius: 15px; display: flex; align-items: center; justify-content: center;">
+                    <p>Google Maps Embed Placeholder</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Booking Section -->
+    <section id="book" class="contact section-padding" style="min-height: 100vh; display: flex; align-items: center;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2 class="section-title" style="color: white; border-color: var(--accent-color);">Claim Your Table</h2>
+                <p>Your journey to relaxation begins here.</p>
+            </div>
+
+            <div class="contact-form"
+                style="max-width: 700px; margin: 0 auto; padding: 3rem; background: rgba(0,0,0,0.4); border: 1px solid var(--warm-glow); backdrop-filter: blur(10px);">
+                <form>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label
+                                style="color: var(--warm-glow); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Name</label>
+                            <input type="text" class="form-control premium-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="color: var(--warm-glow); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Email</label>
+                            <input type="email" class="form-control premium-input" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                        <div class="form-group">
+                            <label
+                                style="color: var(--warm-glow); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Service</label>
+                            <select class="form-control premium-input">
+                                <option value="">Select Ritual</option>
+                                <option value="swedish">Swedish Massage</option>
+                                <option value="deep">Deep Tissue</option>
+                                <option value="aroma">Aromatherapy</option>
+                                <option value="midnight">Midnight Session (Secret)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label
+                                style="color: var(--warm-glow); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Preferred
+                                Time</label>
+                            <select class="form-control premium-input">
+                                <option value="">Select Time</option>
+                                <option value="morning">Morning (9am - 12pm)</option>
+                                <option value="afternoon">Afternoon (12pm - 5pm)</option>
+                                <option value="evening">Evening (5pm - 8pm)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label
+                            style="color: var(--warm-glow); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Notes
+                            / Special Requests</label>
+                        <textarea class="form-control premium-input" rows="3"></textarea>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 2.5rem;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; letter-spacing: 3px;">CONFIRM
+                            BOOKING</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div style="margin-bottom: 1.5rem;">
+                <a href="#" class="logo" style="font-size: 1.5rem;">Serenity<span
+                        style="color: var(--secondary-color);">Touch</span></a>
+            </div>
+            <div style="margin-bottom: 1.5rem; font-size: 1.2rem;">
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2023 Serenity Touch. All rights reserved.</p>
+            <p>Designed for relaxation.</p>
+
+            <!-- Secret Menu (Hidden) -->
+            <div class="secret-menu" id="secret-menu">
+                Midnight sessions available · cacao + massage · 4-hands · text 555-MELT
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

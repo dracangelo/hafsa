@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Already Here • [Your Name] Bodywork</title>
+<style>
+  :root {
+    --deep: #0d0502;
+    --warm-glow: #ff9d6c;
+    --skin: #d9b89a;
+    --gold: #b89778;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--deep);
+    color: #f4e4d3;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    height: 800vh;
+    cursor: none;
+  }
+
+  /* Floating particles (warm dust in sunlight) */
+  .particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  }
+  .particle {
+    position: absolute;
+    background: #ff9d6c44;
+    border-radius: 50%;
+    width: 6px; height: 6px;
+    animation: float 20s infinite linear;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+  }
+
+  /* Heartbeat pulse */
+  .heartbeat {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at 70% 80%, #3d181044 0%, transparent 50%);
+    animation: pulse 8s infinite ease-in-out;
+    pointer-events: none; z-index: 1;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.08); }
+  }
+
+  /* Custom glowing cursor */
+  .cursor {
+    position: fixed; width: 30px; height: 30px;
+    background: radial-gradient(circle, #ff9d6c88 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none; z-index: 9999;
+    mix-blend-mode: screen; transform: translate(-50%,-50%);
+    transition: transform 0.3s ease;
+  }
+
+  .hero, .layer {
+    height: 100vh; display: grid; place-items: center;
+    position: relative; text-align: center;
+  }
+
+  video, img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+
+  h1 { font-size: clamp(2.5rem, 9vw, 7rem); letter-spacing: 6px; opacity: 0; animation: fade 10s forwards; }
+  .sub { font-size: 1.6rem; margin-top: 3rem; opacity: 0; animation: fade 8s forwards 6s; font-style: italic; }
+
+  @keyframes fade { to { opacity: 0.9; } }
+
+  /* Whispered voice button */
+  .sound-btn {
+    position: fixed; top: 20px; left: 20px; z-index: 100;
+    background: none; border: 1px solid #fff3; color: #fff8; padding: 10px 15px;
+    font-size: 0.9rem; letter-spacing: 3px;
+  }
+
+  /* Scent menu */
+  .scents {
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    margin: 10vh 5vw; opacity: 0; transition: opacity 3s;
+  }
+  .scent {
+    text-align: center; cursor: pointer;
+  }
+  .scent video {
+    width: 200px; height: 300px; object-fit: cover; border-radius: 20px;
+    transition: transform 0.6s, box-shadow 0.6s;
+  }
+  .scent:hover video {
+    transform: scale(1.1); box-shadow: 0 0 60px #ff9d6c88;
+  }
+  .scent:hover::after {
+    content: "↑ click to smell"; display: block; margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;
+  }
+
+  /* Handwritten promise */
+  .promise {
+    background: url('https://images.unsplash.com/photo-1511216116056-25e8c2e4d8c2?auto=format&fit=crop&q=80') center/cover;
+    height: 100vh; display: grid; place-items: center;
+    font-family: 'Dancing Script', cursive; font-size: 3rem; color: #fff;
+    text-shadow: 2px 2px 10px #000;
+  }
+
+  /* Secret late-night menu */
+  .secret {
+    opacity: 0; transition: opacity 4s; position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%); background: #ffffff11; padding: 1rem 3rem;
+    border: 1px solid #ff9d6c44; border-radius: 50px; font-size: 1.1rem;
+  }
+
+  /* Final glowing stone button */
+  .melt-button {
+    padding: 3rem 6rem; font-size: 3.5rem; letter-spacing: 10px;
+    background: radial-gradient(circle, #ff9d6c 0%, #d46a4e 100%);
+    color: #000; border: none; border-radius: 100px;
+    cursor: pointer; box-shadow: 0 0 80px #ff9d6ccc;
+    animation: hotglow 4s infinite alternate;
+  }
+  @keyframes hotglow {
+    from { box-shadow: 0 0 80px #ff9d6c88; }
+    to { box-shadow: 0 0 120px #ff4500aa; }
+  }
+
+  .timer { position: fixed; top: 20px; right: 20px; z-index: 10; font-size: 1rem; opacity: 0.7; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="heartbeat"></div>
+<div class="particles" id="particles"></div>
+<div class="timer" id="timer">Relaxing for 00:00</div>
+
+<button class="sound-btn" id="soundBtn">SOUND ON (whispers)</button>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay loop muted playsinline>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-close-view-of-drops-of-oil-falling-49864-large.mp4" type="video/mp4">
+  </video>
+  <div>
+    <h1>shhh...<br>you're already here</h1>
+    <p class="sub">let everything soften<br>your session began the moment you arrived</p>
+  </div>
+</section>
+
+<!-- Layer 1 – Slow hands gliding -->
+<section class="layer">
+  <video autoplay loop muted playsinline>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-giving-a-relaxing-massage-49867-large.mp4" type="video/mp4">
+  </video>
+  <div>feel the first stroke<br>down your back</div>
+</section>
+
+<!-- Layer 2 – Hot towel steam -->
+<section class="layer">
+  <video autoplay loop muted playsinline>
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-steam-rising-from-a-hot-towel-49720-large.mp4" type="video/mp4">
+  </video>
+  <div>a warm towel<br>unfurls across your skin</div>
+</section>
+
+<!-- Scent Menu -->
+<section class="layer scents" id="scents">
+  <div class="scent" data-sound="https://freesound.org/data/previews/612/612611_5674468-lq.mp3">
+    <video autoplay loop muted playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-lavender-essential-oil-being-poured-49868-large.mp4">
+    </video>
+    <p>Lavender + Vetiver<br>deep sleep</p>
+  </div>
+  <div class="scent" data-sound="https://freesound.org/data/previews/320/320796_5270805-lq.mp3">
+    <video autoplay loop muted playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-sweet-orange-oil-dripping-49869-large.mp4">
+    </video>
+    <p>Sweet Orange + Cedar<br>sunlit joy</p>
+  </div>
+</section>
+
+<!-- Handwritten promise -->
+<section class="layer promise">
+  <div>
+    “If you don’t completely melt,<br>
+    your session is free.<br><br>
+    I’ve never had to give one away.”<br><br>
+    — [Your Name]
+  </div>
+</section>
+
+<!-- Secret late-night menu (appears after 3 min) -->
+<div class="secret" id="secret">
+  Midnight sessions available · cacao + massage · 4-hands · text 555-MELT
+</div>
+
+<!-- Final CTA -->
+<section class="layer" style="height:150vh;display:grid;place-items:center;">
+  <button class="melt-button" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+    I'M READY TO MELT
+  </button>
+</section>
+
+<section id="booking" style="height:100vh;display:grid;place-items:center;background:#000;">
+  <a href="https://your-real-booking-link.com" target="_blank" style="font-size:4rem;color:#ff9d6c;text-decoration:none;">
+    Claim Your Table Now →
+  </a>
+</section>
+
+<script>
+  // Custom cursor
+  document.addEventListener('mousemove', e => {
+    document.getElementById('cursor').style.left = e.clientX + 'px';
+    document.getElementById('cursor').style.top = e.clientY + 'px';
+  });
+
+  // Timer
+  let start = Date.now();
+  setInterval(() => {
+    let s = Math.floor((Date.now() - start)/1000);
+    let m = String(Math.floor(s/60)).padStart(2,'0');
+    let sec = String(s%60).padStart(2,'0');
+    document.getElementById('timer').textContent = `Relaxing for ${m}:${sec}`;
+  }, 1000);
+
+  // Floating particles
+  const p = document.getElementById('particles');
+  for(let i=0; i<40; i++){
+    let d = document.createElement('div');
+    d.classList.add('particle');
+    d.style.left = Math.random()*100 + 'vw';
+    d.style.animationDelay = Math.random()*20 + 's';
+    d.style.animationDuration = (20 + Math.random()*20) + 's';
+    p.appendChild(d);
+  }
+
+  // Sound toggle (whispers + clinks)
+  const soundBtn = document.getElementById('soundBtn');
+  let audioContext = null;
+  soundBtn.onclick = () => {
+    if(!audioContext) audioContext = new AudioContext();
+    soundBtn.textContent = "SOUND ON (whispers)";
+    soundBtn.style.background = "#ffffff22";
+  };
+
+  document.querySelectorAll('.scent').forEach(el => {
+    el.onclick = () => {
+      if(audioContext) {
+        fetch(el.dataset.sound).then(r=>r.arrayBuffer()).then(buf=>audioContext.decodeAudioData(buf))
+          .then(decoded=> {
+            let src = audioContext.createBufferSource();
+            src.buffer = decoded; src.connect(audioContext.destination); src.start(0);
+          });
+      }
+    };
+  });
+
+  // Reveal secret menu after 3 minutes
+  setTimeout(() => {
+    document.getElementById('secret').style.opacity = '1';
+  }, 180000);
+
+  // Gentle mobile haptics
+  if('vibrate' in navigator){
+    setInterval(()=>navigator.vibrate?.([40,100,40]), 25000);
+  }
+</script>
+</body>
+</html>
